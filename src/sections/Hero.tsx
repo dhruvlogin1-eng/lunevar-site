@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { silhouetteMaskUrl } from '../hero/bottleShape'
 import { restoreKerning } from '../lib/kerning'
+import { siteReady } from '../lib/siteReady'
 import { EASE } from '../lib/motion'
 import {
   FINE_POINTER_QUERY,
@@ -83,14 +84,16 @@ export function Hero() {
             .to('.hero__sweep-band', { autoAlpha: 0, duration: 0.6, ease: EASE.soft }, '-=0.6')
         }, 2.6)
 
-      // Don't start until the bottle has decoded (or give up waiting after 1.2s).
+      // Start once the loader has handed over and the bottle has decoded.
       const img = photo.current
-      const ready = img?.decode ? img.decode().catch(() => undefined) : Promise.resolve()
-      const fallback = gsap.delayedCall(1.2, () => tl.play())
-      ready.then(() => {
-        fallback.kill()
-        tl.play()
+      const decoded = img?.decode ? img.decode().catch(() => undefined) : Promise.resolve()
+      let alive = true
+      Promise.all([siteReady, decoded]).then(() => {
+        if (alive) tl.play()
       })
+      return () => {
+        alive = false
+      }
     }, root)
     return () => ctx.revert()
   }, [reduced])

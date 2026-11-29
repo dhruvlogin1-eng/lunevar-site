@@ -2,13 +2,14 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { HONESTY_NOTE } from '../lib/honesty'
 import { getLenis } from '../lib/smoothScroll'
 import { PHONE_QUERY } from '../lib/useMediaQuery'
-import { silhouetteMaskUrl } from '../hero/bottleShape'
+import { LABEL_FADE_START, silhouetteMaskUrl } from '../hero/bottleShape'
+import { FLAVOUR_KEYS } from '../theme/flavours'
 import { useCart } from './CartContext'
 import { FREE_DELIVERY_FROM, formatPrice, lineInfo, type LineId } from './products'
 import { Stepper } from './Stepper'
 import './shop-ui.css'
 
-const MASK = silhouetteMaskUrl('all')
+const MASK = silhouetteMaskUrl('all', LABEL_FADE_START)
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
 
 export function CartDrawer() {
@@ -93,18 +94,28 @@ export function CartDrawer() {
   )
 }
 
+function ThumbBottle({ flavour, i }: { flavour: string; i?: number }) {
+  return (
+    <picture className="line__bottle" style={i === undefined ? undefined : { ['--i' as string]: i }}>
+      <source media={PHONE_QUERY} srcSet={`/assets/photos/bottle-${flavour}-m.webp`} />
+      <img src={`/assets/photos/bottle-${flavour}.webp`} alt="" loading="lazy" decoding="async" style={{ maskImage: MASK, WebkitMaskImage: MASK }} />
+    </picture>
+  )
+}
+
 function Thumb({ id }: { id: LineId }) {
   const info = lineInfo(id)
-  const key = info.flavour ?? 'blood-orange'
   return (
-    <div className="line__thumb" style={{ ['--card-accent' as string]: `var(--c-${key})` }} aria-hidden="true">
+    <div
+      className={`line__thumb${info.flavour ? '' : ' line__thumb--mixed'}`}
+      style={{ ['--card-accent' as string]: info.flavour ? `var(--c-${info.flavour})` : 'var(--flavour-accent)' }}
+      aria-hidden="true"
+    >
       {info.flavour ? (
-        <picture>
-          <source media={PHONE_QUERY} srcSet={`/assets/photos/bottle-${key}-m.webp`} />
-          <img src={`/assets/photos/bottle-${key}.webp`} alt="" loading="lazy" decoding="async" style={{ maskImage: MASK, WebkitMaskImage: MASK }} />
-        </picture>
+        <ThumbBottle flavour={info.flavour} />
       ) : (
-        <span className="line__mixed">12</span>
+        // The mixed pack: all four bottles, side by side.
+        FLAVOUR_KEYS.map((key, i) => <ThumbBottle key={key} flavour={key} i={i} />)
       )}
     </div>
   )

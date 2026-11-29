@@ -28,6 +28,8 @@ export function useSmoothScroll(): void {
       touchMultiplier: 1.2,
     })
     lenis = instance
+    // The loader is still up: hold scrolling until it hands over.
+    if (document.documentElement.classList.contains('is-loading')) instance.stop()
 
     instance.on('scroll', ScrollTrigger.update)
     const tick = (time: number) => instance.raf(time * 1000)

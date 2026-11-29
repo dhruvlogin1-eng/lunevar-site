@@ -37,7 +37,7 @@ export interface PourLayout {
 /** Compute the scene in stage pixels so SVG and DOM share one space. */
 export function pourLayout(W: number, H: number, phone: boolean): PourLayout {
   const gh = phone ? Math.min(0.3 * H, 0.62 * W) : Math.min(0.42 * H, 0.3 * W)
-  const cx = (phone ? 0.38 : 0.4) * W
+  const cx = (phone ? 0.33 : 0.4) * W
   const bottom = (phone ? 0.7 : 0.88) * H
   const wTop = 0.66 * gh
   const wBot = 0.56 * gh
@@ -58,7 +58,8 @@ export function pourLayout(W: number, H: number, phone: boolean): PourLayout {
   const boxH = (phone ? 0.5 : 0.84) * H
   const s = boxH / PHOTO_H
   const boxW = PHOTO_W * s
-  const rest = phone ? { x: 0.72 * W, y: 0.33 * H } : { x: 0.74 * W, y: 0.6 * H }
+  // Phones: keep a clear gap between the upright bottle and the glass.
+  const rest = phone ? { x: 0.76 * W, y: 0.33 * H } : { x: 0.74 * W, y: 0.6 * H }
 
   // Mouth position relative to the pivot when upright, rotated to the pour angle.
   const L = (PIVOT.y * PHOTO_H - MOUTH_Y) * s

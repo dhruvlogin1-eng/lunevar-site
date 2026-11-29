@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
-import { silhouetteMaskUrl } from '../hero/bottleShape'
+import { LABEL_FADE_START, silhouetteMaskUrl } from '../hero/bottleShape'
 import { Lines, revealLines } from '../lib/reveal'
 import { PHONE_QUERY, REDUCED_MOTION_QUERY, useMediaQuery } from '../lib/useMediaQuery'
 import { useCart } from '../shop/CartContext'
@@ -9,9 +9,11 @@ import { Stepper } from '../shop/Stepper'
 import { FLAVOUR_KEYS, FLAVOURS, type FlavourKey } from '../theme/flavours'
 import './Shop.css'
 
-const MASK = silhouetteMaskUrl('all')
+const MASK = silhouetteMaskUrl('all', LABEL_FADE_START)
 const maskStyle = { maskImage: MASK, WebkitMaskImage: MASK }
 const pad = (n: number) => String(n).padStart(2, '0')
+
+
 
 export function Shop() {
   const reduced = useMediaQuery(REDUCED_MOTION_QUERY)
@@ -121,6 +123,8 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
         </h3>
         <p className="label card__notes">{product.notes}</p>
 
+        {/* Pinned to the bottom of the card, so all four line up. */}
+        <div className="card__buy">
         <fieldset className="card__formats">
           <legend className="visually-hidden">Size of {product.name}</legend>
           {(['bottle', 'pack'] as const).map((fmt) => (
@@ -155,6 +159,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
         >
           <span aria-live="polite">{added ? 'Added to cart' : 'Add to cart'}</span>
         </button>
+        </div>
       </div>
     </article>
   )

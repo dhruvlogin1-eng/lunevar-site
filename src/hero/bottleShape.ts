@@ -37,6 +37,8 @@ export const LABEL = { x0: 950, x1: 1296, y0: 832, y1: 1238 } as const
 
 /** Where the bottle dissolves into darkness at the bottom of the frame. */
 export const FADE_START = 1120
+/** Shop variant: the photo ends just below the label, so fade only after it. */
+export const LABEL_FADE_START = 1262
 
 /** The cap ends here; the open mouth of the bottle sits just below. */
 export const CAP_BOTTOM = 205
@@ -64,7 +66,7 @@ function profileSlice(y0: number, y1: number): Array<[number, number]> {
  * Bottle-shaped alpha mask with a soft bottom fade, as a CSS url().
  * part: the whole bottle, only the cap, or the bottle without its cap.
  */
-export function silhouetteMaskUrl(part: 'all' | 'cap' | 'body' = 'all'): string {
+export function silhouetteMaskUrl(part: 'all' | 'cap' | 'body' = 'all', fadeStart = FADE_START): string {
   const range: [number, number] =
     part === 'cap' ? [0, CAP_BOTTOM] : part === 'body' ? [CAP_BOTTOM, PHOTO_H] : [0, PHOTO_H]
   const profile = profileSlice(...range)
@@ -73,7 +75,7 @@ export function silhouetteMaskUrl(part: 'all' | 'cap' | 'body' = 'all'): string 
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PHOTO_W} ${PHOTO_H}" preserveAspectRatio="none">` +
     `<defs>` +
-    `<linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="${FADE_START}" x2="0" y2="${PHOTO_H}">` +
+    `<linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="${fadeStart}" x2="0" y2="${PHOTO_H}">` +
     `<stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>` +
     `</linearGradient>` +
     `<filter id="b" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.6"/></filter>` +

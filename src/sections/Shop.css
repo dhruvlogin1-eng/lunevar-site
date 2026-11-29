@@ -55,6 +55,11 @@
   gap: 16px;
 }
 
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
 .card,
 .mixed {
   position: relative;
@@ -72,7 +77,7 @@
 
 .card__media {
   position: relative;
-  aspect-ratio: 4 / 4.4;
+  aspect-ratio: 4 / 4.6;
   overflow: hidden;
 }
 
@@ -92,13 +97,14 @@
 }
 
 /* The bottle photo is masked to its silhouette and sized by height, so the
-   mask lines up with the bottle whatever the card's width. */
+   mask lines up with the bottle whatever the card's width. The whole photo
+   height is shown: cap to the end of the label. */
 .card__photo img,
 .mixed__bottle img {
   position: absolute;
-  top: 3%;
+  top: 0;
   left: 50%;
-  height: 112%;
+  height: 100%;
   width: auto;
   max-width: none;
   translate: -50% 0;
@@ -114,9 +120,18 @@
 }
 
 .card__body {
-  display: grid;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   gap: 14px;
   padding: 4px 20px 20px;
+}
+
+.card__buy {
+  display: grid;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 4px;
 }
 
 .card__index {
@@ -232,7 +247,7 @@
 
 .mixed__media {
   position: relative;
-  min-height: 420px;
+  min-height: 480px;
   overflow: hidden;
 }
 
@@ -254,8 +269,8 @@
 }
 
 .mixed__bottle img {
-  top: 6%;
-  height: 118%;
+  top: 4%;
+  height: 92%;
 }
 
 .mixed__body {
@@ -320,14 +335,13 @@
     min-height: 100%;
   }
 
-  .card__photo img {
-    top: 4%;
-    height: 106%;
-  }
-
   .card__body {
     gap: 10px;
     padding: 16px 14px 14px 4px;
+  }
+
+  .card__buy {
+    gap: 10px;
   }
 
   .card__name {
@@ -365,7 +379,7 @@
   }
 
   .mixed__media {
-    min-height: 260px;
+    min-height: 300px;
   }
 
   .mixed__body {
