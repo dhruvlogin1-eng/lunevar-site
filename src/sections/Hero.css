@@ -1,0 +1,285 @@
+/*
+ * Hero: a tall section with a sticky 100svh stage, so the scroll
+ * choreography plays while the bottle stays in view.
+ * Layer order: glow < far cut-out < wordmark < bottle < mid/near cut-outs < UI.
+ */
+.hero {
+  /* The wordmark sits high like a masthead; the bottle cap rises into the
+     bottom third of the letters, so it overlaps without hiding a letter. */
+  --bottle-h: 82svh;
+  --bottle-top: 21.5svh;
+  --wordmark-y: 22svh;
+  --wordmark-size: min(17.5vw, 28svh);
+  --glow-y: 62svh;
+  --glow-w: min(72vw, 92svh);
+
+  position: relative;
+  height: 220svh;
+  background: var(--ink);
+}
+
+.hero--static {
+  height: 100svh;
+}
+
+.hero__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Glow */
+.hero__glow {
+  position: absolute;
+  left: 50%;
+  top: var(--glow-y);
+  width: var(--glow-w);
+  aspect-ratio: 0.8;
+  translate: -50% -50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero__glow-core {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--flavour-accent) 46%, transparent) 0%,
+    var(--flavour-glow) 34%,
+    color-mix(in srgb, var(--flavour-accent) 7%, transparent) 68%,
+    transparent 100%
+  );
+}
+
+/* Wordmark, behind the bottle */
+.hero__wordmark-move {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--wordmark-y);
+  translate: 0 -50%;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hero__wordmark {
+  margin: 0;
+  display: flex;
+  font-size: var(--wordmark-size);
+  font-variation-settings: 'opsz' 96;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--paper);
+}
+
+.hero__mask {
+  position: relative;
+  display: block;
+  /* Clip only the bottom edge (letters rise from below); let Bodoni's
+     hairline serifs overhang the sides and top untouched. */
+  clip-path: inset(-25% -25% 0 -25%);
+  padding-bottom: 0.02em;
+}
+
+.hero__letter {
+  display: block;
+}
+
+/* Bottle */
+.hero__bottle-move,
+.hero__bottle-tilt {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__bottle-move {
+  z-index: 3;
+  transform-origin: 50% 45%;
+}
+
+.hero__bottle {
+  position: absolute;
+  left: 50%;
+  top: var(--bottle-top);
+  height: var(--bottle-h);
+  aspect-ratio: 2248 / 1396;
+  translate: -50% 0;
+}
+
+.hero__photo,
+.hero__sweep {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.hero__sweep {
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+.hero__sweep-band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9%;
+  height: 100%;
+  opacity: 0;
+  background: linear-gradient(
+    104deg,
+    transparent 0%,
+    color-mix(in srgb, var(--paper) 10%, transparent) 35%,
+    color-mix(in srgb, var(--paper) 34%, transparent) 50%,
+    color-mix(in srgb, var(--paper) 10%, transparent) 65%,
+    transparent 100%
+  );
+}
+
+.hero__bubbles-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+/* Floating cut-outs at three depths */
+.hero__float {
+  position: absolute;
+  pointer-events: none;
+}
+
+
+.hero__float--far {
+  z-index: 1;
+  width: 15vw;
+  top: 9%;
+  right: 13%;
+}
+
+.hero__float--mid {
+  z-index: 4;
+  width: 16vw;
+  top: 50%;
+  left: 8%;
+}
+
+.hero__float--near {
+  z-index: 4;
+  width: 31vw;
+  right: -7%;
+  bottom: -12%;
+}
+
+/* Reduced motion: no scroll choreography, so the cue would sit on the fruit. */
+.hero--static .hero__cue {
+  visibility: hidden;
+}
+
+/* UI text */
+.hero__ui {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: var(--gutter);
+  pointer-events: none;
+}
+
+.hero__top {
+  grid-row: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero__bottom {
+  grid-row: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.hero__meta {
+  margin: 0;
+  white-space: nowrap;
+  color: var(--paper-dim);
+}
+
+.hero__tagline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(20px, 1.9vw, 30px);
+  line-height: 1.15;
+  color: var(--paper);
+}
+
+.hero__line {
+  display: block;
+  overflow: hidden;
+  padding-right: 0.15em;
+}
+
+.hero__line-inner {
+  display: block;
+}
+
+.hero__cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero__cue-line {
+  width: 1px;
+  height: 56px;
+  background: linear-gradient(to bottom, var(--flavour-accent), transparent);
+}
+
+/* Phones */
+@media (max-width: 767px) {
+  .hero {
+    --bottle-h: 74svh;
+    --bottle-top: 12.2svh;
+    --wordmark-y: 15svh;
+    /* fill the width: LUNEVAR is ~4.5em wide once kerned */
+    --wordmark-size: calc((100vw - 2 * var(--gutter)) / 4.5);
+    --glow-y: 60svh;
+    --glow-w: 125vw;
+  }
+
+  .label.hero__meta {
+    letter-spacing: 0.24em;
+  }
+
+  .hero__float--far {
+    width: 30vw;
+    top: 8%;
+    left: -6%;
+    right: auto;
+  }
+  .hero__float--mid {
+    width: 30vw;
+    top: 55%;
+    left: -9%;
+  }
+  .hero__float--near {
+    width: 54vw;
+    top: 62%;
+    right: -18%;
+    bottom: auto;
+  }
+}

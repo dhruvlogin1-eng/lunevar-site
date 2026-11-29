@@ -1,0 +1,87 @@
+/*
+ * Design tokens. The ONLY place hex colours live.
+ * Every section reads --flavour-accent / --flavour-bg / --flavour-ink.
+ * Switching activeFlavour sets html[data-flavour], and because the
+ * properties are registered with @property they interpolate: a smooth
+ * colour wash, never a hard cut.
+ */
+
+@property --flavour-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #c8452c;
+}
+@property --flavour-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #120806;
+}
+@property --flavour-glow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(200 69 44 / 0.35);
+}
+
+:root {
+  /* Neutrals */
+  --ink: #0a0a0a;
+  --paper: #f4efe6;
+  --paper-dim: rgb(244 239 230 / 0.62);
+  --paper-faint: rgb(244 239 230 / 0.14);
+
+  /* Fixed swatches, for UI that shows every flavour at once */
+  --c-blood-orange: #c8452c;
+  --c-yuzu: #e9b949;
+  --c-black-cherry: #8e1730;
+  --c-cucumber: #8fbf9a;
+  --bg-blood-orange: #120806;
+  --bg-yuzu: #14110a;
+  --bg-black-cherry: #0c0508;
+  --bg-cucumber: #07100b;
+
+  /* Type */
+  --font-display: 'Bodoni Moda Variable', 'Bodoni Moda', 'Didot', serif;
+  --font-ui: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+  --label-tracking: 0.32em;
+
+  /* Motion (mirrors src/lib/motion.ts) */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-power3: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --wash-duration: 1.6s;
+
+  /* Space */
+  --gutter: clamp(16px, 4vw, 64px);
+
+  transition:
+    --flavour-accent var(--wash-duration) var(--ease-out-power3),
+    --flavour-bg var(--wash-duration) var(--ease-out-power3),
+    --flavour-glow var(--wash-duration) var(--ease-out-power3);
+}
+
+/* Flavour worlds */
+:root[data-flavour='blood-orange'] {
+  --flavour-accent: #c8452c;
+  --flavour-bg: #120806;
+  --flavour-glow: rgb(200 69 44 / 0.35);
+}
+:root[data-flavour='yuzu'] {
+  --flavour-accent: #e9b949;
+  --flavour-bg: #14110a;
+  --flavour-glow: rgb(233 185 73 / 0.3);
+}
+:root[data-flavour='black-cherry'] {
+  --flavour-accent: #8e1730;
+  --flavour-bg: #0c0508;
+  --flavour-glow: rgb(142 23 48 / 0.4);
+}
+:root[data-flavour='cucumber'] {
+  --flavour-accent: #8fbf9a;
+  --flavour-bg: #07100b;
+  --flavour-glow: rgb(143 191 154 / 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --wash-duration: 0.01s;
+  }
+}

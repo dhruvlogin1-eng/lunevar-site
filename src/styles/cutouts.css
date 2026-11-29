@@ -1,0 +1,40 @@
+/*
+ * Floating ingredient cut-outs at three depths. Every cut-out gets a faint
+ * rim of the active flavour colour on the side facing the light (the glow /
+ * bottle), set per element with --rim-x (+ = light from the right).
+ */
+.cutout {
+  --rim-x: 10px;
+  /* Wide and faint, so it reads as light spill, not a sticker outline. */
+  --rim: color-mix(in srgb, var(--flavour-accent) 26%, transparent);
+  --shade: color-mix(in srgb, var(--ink) 55%, transparent);
+  display: block;
+  width: 100%;
+  height: auto;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Far: small, slightly soft and dimmed. Not too dark, or on a bright sky
+   it reads as a smudge on the lens rather than an ingredient. */
+.cutout--far {
+  filter: blur(2px) brightness(0.68) saturate(0.85)
+    drop-shadow(calc(var(--rim-x) * 0.8) 0 22px var(--rim));
+}
+
+/* Mid: in focus, lit from behind. */
+.cutout--mid {
+  filter: brightness(0.9) drop-shadow(calc(var(--rim-x) * 1.6) 0 34px var(--rim))
+    drop-shadow(0 22px 30px var(--shade));
+}
+
+/* Near: biggest, sharpest, strongest rim, deepest shadow. */
+.cutout--near {
+  filter: drop-shadow(calc(var(--rim-x) * 2.2) 0 46px var(--rim))
+    drop-shadow(0 36px 48px var(--shade));
+}
+
+.rim-left {
+  --rim-x: -10px;
+}

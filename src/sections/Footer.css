@@ -1,0 +1,77 @@
+.footer {
+  position: relative;
+  padding: clamp(80px, 14svh, 160px) var(--gutter) var(--gutter);
+  background: var(--ink);
+  border-top: 1px solid var(--paper-faint);
+}
+
+.footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+}
+
+.footer__wordmark {
+  margin: 0;
+  font-size: clamp(64px, 14vw, 220px);
+  font-variation-settings: 'opsz' 96;
+  line-height: 0.85;
+}
+
+.footer__nav {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0 0 12px;
+  list-style: none;
+  text-align: right;
+}
+
+.footer__nav a {
+  color: var(--paper-dim);
+  text-decoration: none;
+  transition: color 0.5s var(--ease-out-power3);
+}
+
+.footer__nav a:hover,
+.footer__nav a:focus-visible {
+  color: var(--paper);
+}
+
+.footer__nav a:focus-visible {
+  outline: 2px solid var(--flavour-accent);
+  outline-offset: 4px;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--paper-faint);
+}
+
+/* The honesty line: plain, readable, never hidden. */
+.footer__note {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--paper);
+}
+
+.footer__meta {
+  margin: 0;
+  color: var(--paper-dim);
+}
+
+@media (max-width: 767px) {
+  .footer__nav {
+    text-align: left;
+    grid-template-columns: 1fr 1fr;
+  }
+}

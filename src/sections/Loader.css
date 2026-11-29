@@ -1,0 +1,45 @@
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 28px;
+  background: var(--ink);
+}
+
+.loader__mark {
+  margin: 0;
+  font-size: clamp(44px, 9vw, 120px);
+  font-variation-settings: 'opsz' 96;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--paper);
+}
+
+.loader__track {
+  position: relative;
+  display: block;
+  width: clamp(160px, 22vw, 320px);
+  height: 1px;
+  background: var(--paper-faint);
+  overflow: hidden;
+}
+
+.loader__line {
+  position: absolute;
+  inset: 0;
+  background: var(--flavour-accent);
+  box-shadow: 0 0 12px var(--flavour-accent);
+}
+
+.loader__pct {
+  color: var(--paper-dim);
+  font-variant-numeric: tabular-nums;
+}
