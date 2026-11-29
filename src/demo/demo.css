@@ -1,0 +1,21 @@
+/* Recording mode (?demo): no cursor, no scrollbars, no input. */
+html.is-demo,
+html.is-demo * {
+  cursor: none !important;
+}
+
+html.is-demo {
+  scrollbar-width: none;
+}
+
+html.is-demo::-webkit-scrollbar,
+html.is-demo body::-webkit-scrollbar {
+  display: none;
+}
+
+.demo-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: transparent;
+}

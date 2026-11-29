@@ -95,3 +95,13 @@ export const worldPhoto = (key: FlavourKey, mobile = false) =>
 /** Bottle position in every world photo (fraction of width / height). */
 export const WORLD_BOTTLE = { x: 0.71, y: 0.48 } as const
 export const WORLD_ASPECT = 2400 / 1340
+
+/** World 04 holds a little longer before the section un-pins (in steps). */
+export const WORLDS_HOLD = 0.6
+
+/** Page scroll position for the middle of flavour i's scroll band. */
+export function worldScrollY(section: HTMLElement, i: number): number {
+  const top = section.getBoundingClientRect().top + window.scrollY
+  const travel = section.offsetHeight - window.innerHeight
+  return top + ((i + 0.5) / (WORLDS.length + WORLDS_HOLD)) * travel
+}

@@ -6,7 +6,7 @@ import { EASE } from '../lib/motion'
 import { FINE_POINTER_QUERY, PHONE_QUERY, REDUCED_MOTION_QUERY, useMediaQuery } from '../lib/useMediaQuery'
 import { FLAVOURS } from '../theme/flavours'
 import { useFlavour } from '../theme/FlavourContext'
-import { WORLDS, worldPhoto, type Depth, type Place } from '../worlds/worldsData'
+import { WORLDS, WORLDS_HOLD, worldPhoto, type Depth, type Place } from '../worlds/worldsData'
 import './FlavourWorlds.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -14,8 +14,7 @@ gsap.registerPlugin(ScrollTrigger)
 const WorldsRipple = lazy(() => import('../worlds/WorldsRipple'))
 
 const COUNT = WORLDS.length
-/** World 04 holds a little longer before the section un-pins (in steps). */
-const HOLD = 0.6
+const HOLD = WORLDS_HOLD
 const DEPTH: Record<Depth, number> = { far: 0.35, mid: 0.7, near: 1.25 }
 const pad = (n: number) => String(n).padStart(2, '0')
 
