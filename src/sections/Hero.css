@@ -1,0 +1,55 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: var(--gutter);
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.hero__top,
+.hero__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.hero__meta {
+  margin: 0;
+  color: var(--paper-dim);
+}
+
+.hero__wordmark {
+  align-self: center;
+  justify-self: center;
+  margin: 0;
+  display: flex;
+  font-size: clamp(64px, 17.5vw, 340px);
+  font-variation-settings: 'opsz' 96;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--paper);
+  will-change: transform;
+}
+
+.hero__mask {
+  position: relative;
+  display: block;
+  /* Clip only the bottom edge (letters rise from below); let Bodoni's
+     hairline serifs overhang the sides and top untouched. */
+  clip-path: inset(-25% -25% 0 -25%);
+  padding-bottom: 0.02em;
+}
+
+.hero__letter {
+  display: block;
+}
+
+.hero__line {
+  display: block;
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--flavour-accent), transparent);
+}

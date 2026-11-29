@@ -1,0 +1,24 @@
+.footer {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding: clamp(64px, 12vw, 160px) var(--gutter) var(--gutter);
+  background: var(--ink);
+  border-top: 1px solid var(--paper-faint);
+}
+
+.footer__wordmark {
+  margin: 0;
+  font-size: clamp(40px, 8vw, 120px);
+  font-variation-settings: 'opsz' 96;
+}
+
+.footer__note {
+  margin: 0;
+  max-width: 44ch;
+  line-height: 1.9;
+  color: var(--paper-dim);
+}
