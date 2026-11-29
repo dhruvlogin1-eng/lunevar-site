@@ -6,6 +6,7 @@ import '@fontsource-variable/bodoni-moda/opsz-italic.css'
 import '@fontsource-variable/manrope/wght.css'
 import './styles/tokens.css'
 import './styles/global.css'
+import './styles/cutouts.css'
 
 import { App } from './App'
 import { FlavourProvider } from './theme/FlavourContext'

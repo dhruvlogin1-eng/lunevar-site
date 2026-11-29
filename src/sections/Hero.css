@@ -157,19 +157,12 @@
   pointer-events: none;
 }
 
-.hero__float img {
-  width: 100%;
-  height: auto;
-}
 
 .hero__float--far {
   z-index: 1;
   width: 15vw;
   top: 9%;
   right: 13%;
-}
-.hero__float--far img {
-  filter: blur(3px) brightness(0.5) saturate(0.85);
 }
 
 .hero__float--mid {
@@ -181,12 +174,14 @@
 
 .hero__float--near {
   z-index: 4;
-  width: 26vw;
-  right: -5%;
-  bottom: -8%;
+  width: 31vw;
+  right: -7%;
+  bottom: -12%;
 }
-.hero__float--near img {
-  filter: blur(2px);
+
+/* Reduced motion: no scroll choreography, so the cue would sit on the fruit. */
+.hero--static .hero__cue {
+  visibility: hidden;
 }
 
 /* UI text */
@@ -270,7 +265,7 @@
   }
 
   .hero__float--far {
-    width: 34vw;
+    width: 30vw;
     top: 8%;
     left: -6%;
     right: auto;
@@ -281,9 +276,9 @@
     left: -9%;
   }
   .hero__float--near {
-    width: 46vw;
-    top: 64%;
-    right: -14%;
+    width: 54vw;
+    top: 62%;
+    right: -18%;
     bottom: auto;
   }
 }

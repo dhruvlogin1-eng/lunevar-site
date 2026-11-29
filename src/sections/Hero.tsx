@@ -10,7 +10,7 @@ import {
   REDUCED_MOTION_QUERY,
   useMediaQuery,
 } from '../lib/useMediaQuery'
-import { useFlavour } from '../theme/FlavourContext'
+import { FLAVOURS } from '../theme/flavours'
 import './Hero.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -29,7 +29,7 @@ const FLOATS = [
 ] as const
 
 export function Hero() {
-  const { flavour } = useFlavour()
+  const flavour = FLAVOURS['blood-orange'] // the hero is always the Nº 01 bottle
   const isPhone = useMediaQuery(PHONE_QUERY)
   const reduced = useMediaQuery(REDUCED_MOTION_QUERY)
   const webgl = !isPhone && !reduced
@@ -105,12 +105,14 @@ export function Hero() {
         .to('.hero__bottle-move', { y: () => -0.07 * window.innerHeight, scale: 0.84 }, 0)
         .to('.hero__wordmark-move', { y: () => -0.035 * window.innerHeight }, 0)
         .to('.hero__ui-fade', { autoAlpha: 0, y: -16, duration: 0.25 }, 0)
-        .fromTo('.hero__float--far', { x: '26vw', y: '-14vh', rotation: 28 }, { x: 0, y: 0, rotation: 0, ease: EASE.soft }, 0)
-        .fromTo('.hero__float--mid', { x: '-42vw', y: '12vh', rotation: -140 }, { x: 0, y: 0, rotation: 0, ease: EASE.soft }, 0)
-        .fromTo('.hero__float--near', { x: '48vw', y: '30vh', rotation: 38 }, { x: 0, y: 0, rotation: 0, ease: EASE.soft }, 0)
+        // Cut-outs stay hidden until scrolling starts, then drift in from the edges.
+        .fromTo('.hero__float', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.14 }, 0.01)
+        .fromTo('.hero__float--far', { x: '34vw', y: '-22vh', rotation: 28 }, { x: 0, y: 0, rotation: 0, ease: EASE.soft }, 0)
+        .fromTo('.hero__float--mid', { x: '-46vw', y: '12vh', rotation: -140 }, { x: 0, y: 0, rotation: 0, ease: EASE.soft }, 0)
+        .fromTo('.hero__float--near', { x: '52vw', y: '34vh', rotation: 38 }, { x: 0, y: 0, rotation: 0, ease: EASE.soft }, 0)
 
       // Things float: a slow idle drift on every cut-out.
-      gsap.utils.toArray<HTMLElement>('.hero__float img').forEach((el, i) => {
+      gsap.utils.toArray<HTMLElement>('.hero__float-drift').forEach((el, i) => {
         gsap.to(el, {
           y: i % 2 ? 12 : -12,
           rotation: i % 2 ? -3 : 3,
@@ -173,7 +175,9 @@ export function Hero() {
 
         <div className="hero__float hero__float--far" aria-hidden="true">
           <div className="hero__float-tilt">
-            <img src={FLOATS[0].src} alt="" loading="lazy" decoding="async" width="873" height="626" />
+            <div className="hero__float-drift">
+              <img className="cutout cutout--far rim-left" src={FLOATS[0].src} alt="" loading="lazy" decoding="async" width="873" height="626" />
+            </div>
           </div>
         </div>
 
@@ -220,12 +224,16 @@ export function Hero() {
 
         <div className="hero__float hero__float--mid" aria-hidden="true">
           <div className="hero__float-tilt">
-            <img src={FLOATS[1].src} alt="" loading="lazy" decoding="async" width="787" height="785" />
+            <div className="hero__float-drift">
+              <img className="cutout cutout--mid" src={FLOATS[1].src} alt="" loading="lazy" decoding="async" width="787" height="785" />
+            </div>
           </div>
         </div>
         <div className="hero__float hero__float--near" aria-hidden="true">
           <div className="hero__float-tilt">
-            <img src={FLOATS[2].src} alt="" loading="lazy" decoding="async" width="780" height="742" />
+            <div className="hero__float-drift">
+              <img className="cutout cutout--near rim-left" src={FLOATS[2].src} alt="" loading="lazy" decoding="async" width="780" height="742" />
+            </div>
           </div>
         </div>
 

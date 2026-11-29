@@ -1,0 +1,322 @@
+/*
+ * Flavour worlds: a tall section with a sticky stage. Scroll position picks
+ * the flavour; each change slides the copy horizontally, ripples the photo
+ * (WebGL) or crossfades it (phones), and swaps the cut-outs.
+ */
+.worlds {
+  position: relative;
+  height: 400svh;
+  background: var(--flavour-bg);
+}
+
+.worlds--static {
+  height: 280svh;
+}
+
+.worlds__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--flavour-bg);
+}
+
+/* Photo layer */
+.worlds__photos {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.worlds__photo,
+.worlds__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.worlds__photo img {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.worlds__photo {
+  transform-origin: 71% 48%;
+}
+
+/* Colour wash + legibility: the shade is tinted with the active flavour. */
+.worlds__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--flavour-bg) 88%, transparent) 0%,
+      color-mix(in srgb, var(--flavour-bg) 55%, transparent) 30%,
+      transparent 55%
+    ),
+    linear-gradient(to top, color-mix(in srgb, var(--flavour-bg) 70%, transparent) 0%, transparent 28%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--flavour-bg) 45%, transparent) 0%, transparent 18%);
+}
+
+/* Copy track: four 100vw panels side by side */
+.worlds__track-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.worlds__track-drift,
+.worlds__track {
+  height: 100%;
+}
+
+.worlds__track {
+  display: flex;
+  width: 400vw;
+}
+
+.worlds__panel {
+  flex: 0 0 100vw;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: var(--gutter);
+}
+
+.worlds__copy {
+  max-width: 44vw;
+}
+
+.worlds__mask {
+  display: block;
+  overflow: hidden;
+  padding-right: 0.2em;
+}
+
+.worlds__line {
+  display: block;
+}
+
+.worlds__kicker {
+  margin: 0 0 28px;
+  color: color-mix(in srgb, var(--flavour-accent) 80%, var(--paper));
+}
+
+.worlds__headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: min(8.4vw, 15svh);
+  font-variation-settings: 'opsz' 96;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+}
+
+.worlds__headline .worlds__mask {
+  /* room for italic descenders/ascenders inside the mask */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.worlds__note {
+  margin: 32px 0 0;
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.6;
+  color: var(--paper-dim);
+}
+
+/* Cut-outs */
+.worlds__cutouts,
+.worlds__group {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.worlds__cutouts {
+  z-index: 4;
+}
+
+.wf-float {
+  position: absolute;
+}
+
+/* Far sits in the dark upper-left of every photo, never on the bright sky. */
+.wf-float--far {
+  top: 6%;
+  left: 31%;
+  width: 8.5vw;
+}
+
+.wf-float--mid {
+  top: 9%;
+  left: 44%;
+  width: 11vw;
+}
+
+.wf-float--near {
+  right: -6%;
+  bottom: -14%;
+  width: 26vw;
+}
+
+/* Controls */
+.worlds__controls {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.worlds__index {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.worlds__index-current {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--paper);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.worlds__index-total {
+  color: var(--paper-dim);
+}
+
+.worlds__bars {
+  display: flex;
+  gap: 6px;
+}
+
+.worlds__bar {
+  width: 28px;
+  height: 1px;
+  background: var(--paper-faint);
+  transition: background-color 0.8s var(--ease-out-power3);
+}
+
+.worlds__bar.is-active {
+  background: var(--flavour-accent);
+}
+
+.worlds__arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.worlds__arrow {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--paper-faint);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--flavour-bg) 40%, transparent);
+  color: var(--paper);
+  cursor: pointer;
+  transition:
+    border-color 0.6s var(--ease-out-power3),
+    background-color 0.6s var(--ease-out-power3),
+    opacity 0.6s var(--ease-out-power3);
+}
+
+.worlds__arrow:hover:not(:disabled) {
+  border-color: var(--flavour-accent);
+  background: color-mix(in srgb, var(--flavour-accent) 22%, transparent);
+}
+
+.worlds__arrow:focus-visible {
+  outline: 1px solid var(--flavour-accent);
+  outline-offset: 3px;
+}
+
+.worlds__arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Phones: photo on top, copy below; no WebGL (crossfade instead). */
+@media (max-width: 767px) {
+  .worlds__photos {
+    bottom: auto;
+    height: 58svh;
+  }
+
+  .worlds__photo img {
+    /* centre the bottle (x = 71% of the photo) in a portrait frame */
+    object-position: 88% 50%;
+  }
+
+  .worlds__shade {
+    background:
+      linear-gradient(to top, var(--flavour-bg) 42%, transparent 58%),
+      linear-gradient(to bottom, color-mix(in srgb, var(--flavour-bg) 50%, transparent) 0%, transparent 14%);
+  }
+
+  .worlds__panel {
+    align-items: flex-end;
+    padding-bottom: 104px;
+  }
+
+  .worlds__copy {
+    max-width: none;
+  }
+
+  .worlds__kicker {
+    margin-bottom: 16px;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+  }
+
+  .worlds__headline {
+    font-size: 14vw;
+  }
+
+  .worlds__note {
+    margin-top: 18px;
+    font-size: 14px;
+  }
+
+  .wf-float--far {
+    top: 4%;
+    left: 4%;
+    width: 17vw;
+  }
+
+  .wf-float--mid {
+    top: 33%;
+    left: -7%;
+    width: 26vw;
+  }
+
+  .wf-float--near {
+    top: 42%;
+    right: -15%;
+    bottom: auto;
+    width: 42vw;
+  }
+
+  .worlds__controls {
+    right: var(--gutter);
+    justify-content: space-between;
+    gap: 16px;
+  }
+}
