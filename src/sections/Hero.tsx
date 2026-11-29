@@ -11,6 +11,7 @@ import {
   useMediaQuery,
 } from '../lib/useMediaQuery'
 import { FLAVOURS } from '../theme/flavours'
+import { useFlavour } from '../theme/FlavourContext'
 import './Hero.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -30,6 +31,7 @@ const FLOATS = [
 
 export function Hero() {
   const flavour = FLAVOURS['blood-orange'] // the hero is always the Nº 01 bottle
+  const { setActiveFlavour } = useFlavour()
   const isPhone = useMediaQuery(PHONE_QUERY)
   const reduced = useMediaQuery(REDUCED_MOTION_QUERY)
   const webgl = !isPhone && !reduced
@@ -92,6 +94,17 @@ export function Hero() {
     }, root)
     return () => ctx.revert()
   }, [reduced])
+
+  // Scrolling back up into the hero brings the page back to blood orange.
+  useLayoutEffect(() => {
+    const st = ScrollTrigger.create({
+      trigger: root.current,
+      start: 'top top',
+      end: 'bottom center',
+      onEnterBack: () => setActiveFlavour(flavour.key),
+    })
+    return () => st.kill()
+  }, [flavour.key, setActiveFlavour])
 
   // Scroll choreography, breathing glow and mouse tilt.
   useLayoutEffect(() => {

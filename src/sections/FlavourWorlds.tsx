@@ -6,7 +6,7 @@ import { EASE } from '../lib/motion'
 import { FINE_POINTER_QUERY, PHONE_QUERY, REDUCED_MOTION_QUERY, useMediaQuery } from '../lib/useMediaQuery'
 import { FLAVOURS } from '../theme/flavours'
 import { useFlavour } from '../theme/FlavourContext'
-import { WORLDS, worldPhoto, type Depth } from '../worlds/worldsData'
+import { WORLDS, worldPhoto, type Depth, type Place } from '../worlds/worldsData'
 import './FlavourWorlds.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -14,6 +14,8 @@ gsap.registerPlugin(ScrollTrigger)
 const WorldsRipple = lazy(() => import('../worlds/WorldsRipple'))
 
 const COUNT = WORLDS.length
+/** World 04 holds a little longer before the section un-pins (in steps). */
+const HOLD = 0.6
 const DEPTH: Record<Depth, number> = { far: 0.35, mid: 0.7, near: 1.25 }
 const pad = (n: number) => String(n).padStart(2, '0')
 
@@ -39,18 +41,20 @@ export function FlavourWorlds() {
     if (!el) return
     const ctx = gsap.context(() => {
       const scrollLayers = gsap.utils.toArray<HTMLElement>('.wf-scroll')
-      const drift = el.querySelector('.worlds__track-drift')
       trigger.current = ScrollTrigger.create({
         trigger: el,
         start: 'top top',
         end: 'bottom bottom',
+        onToggle: (self) => {
+          // Coming back into the section: reclaim the page colour.
+          if (self.isActive) setActiveFlavour(WORLDS[indexRef.current].key)
+        },
         onUpdate: (self) => {
-          const scaled = self.progress * COUNT
+          const scaled = self.progress * (COUNT + HOLD)
           const next = Math.min(COUNT - 1, Math.floor(scaled))
           setIndex(next)
           if (reduced) return
-          const local = Math.min(1, scaled - next)
-          gsap.set(drift, { x: `${-local * 3}vw` })
+          const local = Math.min(1, (scaled - next) / (next === COUNT - 1 ? 1 + HOLD : 1))
           for (const layer of scrollLayers) {
             const depth = Number(layer.dataset.depth)
             gsap.set(layer, { y: (local - 0.5) * -90 * depth })
@@ -71,7 +75,7 @@ export function FlavourWorlds() {
       trigger.current = null
       ctx.revert()
     }
-  }, [reduced])
+  }, [reduced, setActiveFlavour])
 
   // Is the stage on screen (WebGL frameloop) / near it (mount the canvas early)?
   useEffect(() => {
@@ -144,7 +148,7 @@ export function FlavourWorlds() {
       const st = trigger.current
       const next = Math.max(0, Math.min(COUNT - 1, target))
       if (!st || next === index) return
-      const y = st.start + ((next + 0.5) / COUNT) * (st.end - st.start)
+      const y = st.start + ((next + 0.5) / (COUNT + HOLD)) * (st.end - st.start)
       const lenis = getLenis()
       if (lenis) lenis.scrollTo(y, { duration: 1.3, easing: (t) => 1 - Math.pow(1 - t, 3) })
       else window.scrollTo({ top: y, behavior: 'instant' })
@@ -195,8 +199,7 @@ export function FlavourWorlds() {
         <div className="worlds__shade" aria-hidden="true" />
 
         <div className="worlds__track-wrap">
-          <div className="worlds__track-drift">
-            <div className="worlds__track">
+          <div className="worlds__track">
               {WORLDS.map((w, i) => {
                 const f = FLAVOURS[w.key]
                 return (
@@ -232,7 +235,6 @@ export function FlavourWorlds() {
                   </article>
                 )
               })}
-            </div>
           </div>
         </div>
 
@@ -240,7 +242,7 @@ export function FlavourWorlds() {
           {WORLDS.map((w, i) => (
             <div key={w.key} className="worlds__group" data-index={i}>
               {w.cutouts.map((cut) => (
-                <div key={cut.src} className={`wf-float wf-float--${cut.depth}`}>
+                <div key={cut.src} className={`wf-float wf-float--${cut.depth}`} style={placeVars(cut.d, cut.m)}>
                   <div className="wf-scroll" data-depth={DEPTH[cut.depth]}>
                     <div className="wf-mouse" data-depth={DEPTH[cut.depth]}>
                       <div className="wf-drift">
@@ -286,6 +288,19 @@ export function FlavourWorlds() {
   )
 }
 
+function placeVars(d: Place, m: Place): React.CSSProperties {
+  const vars: Record<string, string> = {}
+  for (const [prefix, p] of [['d', d], ['m', m]] as const) {
+    vars[`--${prefix}-top`] = p.top ?? 'auto'
+    vars[`--${prefix}-left`] = p.left ?? 'auto'
+    vars[`--${prefix}-right`] = p.right ?? 'auto'
+    vars[`--${prefix}-bottom`] = p.bottom ?? 'auto'
+    vars[`--${prefix}-w`] = p.w
+    vars[`--${prefix}-rot`] = `${p.rot ?? 0}deg`
+  }
+  return vars as React.CSSProperties
+}
+
 function Arrow({ dir }: { dir: 1 | -1 }) {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style={{ transform: dir < 0 ? 'scaleX(-1)' : undefined }}>
@@ -299,7 +314,7 @@ function Arrow({ dir }: { dir: 1 | -1 }) {
 const q = (root: HTMLElement, sel: string, i: number) => root.querySelector<HTMLElement>(`${sel}[data-index="${i}"]`)
 
 function setInitialState(root: HTMLElement, index: number, reduced: boolean) {
-  gsap.set(root.querySelector('.worlds__track'), { x: `${-index * 100}vw` })
+  gsap.set(root.querySelector('.worlds__track'), { xPercent: (-index * 100) / COUNT })
   root.querySelectorAll<HTMLElement>('.worlds__photo').forEach((p, i) => gsap.set(p, { autoAlpha: i === index ? 1 : 0 }))
   root.querySelectorAll<HTMLElement>('.worlds__group').forEach((g, i) => gsap.set(g, { autoAlpha: i === index ? 1 : 0 }))
   if (reduced) return
@@ -333,8 +348,9 @@ function transition(root: HTMLElement, from: number, to: number, opts: { reduced
   const { reduced, webgl } = opts
 
   // Horizontal slide of the copy.
+  // Percent of the track's own width, so every panel lands exactly on the gutter.
   gsap.to(root.querySelector('.worlds__track'), {
-    x: `${-to * 100}vw`,
+    xPercent: (-to * 100) / COUNT,
     duration: reduced ? 0 : 1.5,
     ease: 'expo.inOut',
     overwrite: true,

@@ -38,10 +38,38 @@ export const LABEL = { x0: 950, x1: 1296, y0: 832, y1: 1238 } as const
 /** Where the bottle dissolves into darkness at the bottom of the frame. */
 export const FADE_START = 1120
 
-/** Bottle-shaped alpha mask with a soft bottom fade, as a CSS url(). */
-export function silhouetteMaskUrl(): string {
-  const right = PROFILE.map(([y, hw]) => `${BOTTLE_CX + hw},${y}`)
-  const left = [...PROFILE].reverse().map(([y, hw]) => `${BOTTLE_CX - hw},${y}`)
+/** The cap ends here; the open mouth of the bottle sits just below. */
+export const CAP_BOTTOM = 205
+export const MOUTH_Y = 212
+
+function halfWidthAt(y: number): number {
+  for (let i = 1; i < PROFILE.length; i++) {
+    const [y1, w1] = PROFILE[i]
+    if (y <= y1) {
+      const [y0, w0] = PROFILE[i - 1]
+      return w0 + ((w1 - w0) * (y - y0)) / (y1 - y0)
+    }
+  }
+  return PROFILE[PROFILE.length - 1][1]
+}
+
+/** The profile clipped to [y0, y1], with interpolated end points. */
+function profileSlice(y0: number, y1: number): Array<[number, number]> {
+  const inside = PROFILE.filter(([y]) => y > y0 && y < y1).map(([y, hw]) => [y, hw] as [number, number])
+  const start = Math.max(y0, PROFILE[0][0])
+  return [[start, halfWidthAt(start)], ...inside, [y1, halfWidthAt(y1)]]
+}
+
+/**
+ * Bottle-shaped alpha mask with a soft bottom fade, as a CSS url().
+ * part: the whole bottle, only the cap, or the bottle without its cap.
+ */
+export function silhouetteMaskUrl(part: 'all' | 'cap' | 'body' = 'all'): string {
+  const range: [number, number] =
+    part === 'cap' ? [0, CAP_BOTTOM] : part === 'body' ? [CAP_BOTTOM, PHOTO_H] : [0, PHOTO_H]
+  const profile = profileSlice(...range)
+  const right = profile.map(([y, hw]) => `${BOTTLE_CX + hw},${y}`)
+  const left = [...profile].reverse().map(([y, hw]) => `${BOTTLE_CX - hw},${y}`)
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PHOTO_W} ${PHOTO_H}" preserveAspectRatio="none">` +
     `<defs>` +

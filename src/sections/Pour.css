@@ -1,0 +1,271 @@
+/* The pour: a tall section with a sticky stage; scroll progress pours. */
+.pour {
+  position: relative;
+  height: 340svh;
+  background: var(--flavour-bg);
+}
+
+.pour--static {
+  height: 100svh;
+}
+
+.pour__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--flavour-bg);
+}
+
+.pour__glow,
+.pour__floor {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.pour__glow {
+  background: radial-gradient(closest-side, var(--flavour-glow), transparent);
+}
+
+.pour__floor {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--flavour-accent) 45%, transparent),
+    transparent
+  );
+  opacity: 0.25;
+}
+
+/* Bottle */
+.pour__bottle {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.pour__cap {
+  position: absolute;
+  inset: 0;
+}
+
+.pour__photo,
+.pour__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pour__photo img {
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.pour__photo {
+  opacity: 0;
+  transition: opacity var(--wash-duration) var(--ease-out-power3);
+}
+
+.pour__photo.is-active {
+  opacity: 1;
+}
+
+.pour__mouth {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Glass and liquid */
+.pour__svg {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pour__glass {
+  fill: none;
+  stroke: color-mix(in srgb, var(--paper) 50%, transparent);
+  stroke-width: 1.4;
+}
+
+/* The inner wall line gives the glass its thickness. */
+.pour__glass-inner {
+  fill: none;
+  stroke: color-mix(in srgb, var(--paper) 16%, transparent);
+  stroke-width: 1;
+}
+
+.pour__base {
+  stroke: color-mix(in srgb, var(--paper) 14%, transparent);
+  stroke-width: 1;
+}
+
+.pour__rim {
+  stroke: color-mix(in srgb, var(--paper) 40%, transparent);
+  stroke-width: 1;
+}
+
+.pour__liquid {
+  opacity: 0.8;
+}
+
+/* Meniscus: a bright line where the drink meets the air. */
+.pour__surface {
+  fill: none;
+  stroke: color-mix(in srgb, var(--flavour-accent) 35%, var(--paper));
+  stroke-width: 2;
+  opacity: 0.85;
+}
+
+.pour__stream {
+  fill: color-mix(in srgb, var(--flavour-accent) 80%, var(--paper));
+  opacity: 0.92;
+}
+
+.pour__splash {
+  fill: color-mix(in srgb, var(--flavour-accent) 40%, var(--paper));
+  opacity: 0.55;
+}
+
+.pour__bubbles circle {
+  fill: color-mix(in srgb, var(--paper) 70%, transparent);
+  animation: pour-bubble linear infinite;
+  animation-play-state: paused;
+}
+
+.pour__stage.is-live .pour__bubbles circle {
+  animation-play-state: running;
+}
+
+@keyframes pour-bubble {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--rise));
+  }
+}
+
+/* Copy */
+.pour__ui {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  padding: var(--gutter);
+  pointer-events: none;
+}
+
+.pour__label {
+  margin: 0;
+  color: color-mix(in srgb, var(--flavour-accent) 80%, var(--paper));
+}
+
+.pour__hint {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--gutter);
+  margin: 0;
+  color: var(--paper-dim);
+}
+
+.pour__line {
+  position: absolute;
+  left: var(--gutter);
+  top: 15%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: min(7.4vw, 13svh);
+  font-variation-settings: 'opsz' 96;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.pour__line .mask {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  padding-right: 0.2em;
+}
+
+.pour__switch {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.pour__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--paper-faint);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--paper-dim);
+  cursor: pointer;
+  transition:
+    color 0.6s var(--ease-out-power3),
+    border-color 0.6s var(--ease-out-power3);
+}
+
+.pour__chip[aria-pressed='true'] {
+  color: var(--paper);
+  border-color: var(--flavour-accent);
+}
+
+.pour__chip:focus-visible {
+  outline: 1px solid var(--flavour-accent);
+  outline-offset: 3px;
+}
+
+.pour__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* Each dot shows its own flavour's colour, whatever the active one is. */
+.pour__dot--blood-orange { background: var(--c-blood-orange); }
+.pour__dot--yuzu { background: var(--c-yuzu); }
+.pour__dot--black-cherry { background: var(--c-black-cherry); }
+.pour__dot--cucumber { background: var(--c-cucumber); }
+
+@media (max-width: 767px) {
+  .pour__line {
+    top: auto;
+    bottom: 13%;
+    font-size: 10.5vw;
+  }
+
+  .pour__hint {
+    bottom: auto;
+    top: calc(var(--gutter) + 24px);
+  }
+
+  .pour__switch {
+    left: var(--gutter);
+    right: var(--gutter);
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .pour__chip {
+    padding: 10px 8px;
+    gap: 6px;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+}

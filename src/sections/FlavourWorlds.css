@@ -5,7 +5,8 @@
  */
 .worlds {
   position: relative;
-  height: 400svh;
+  /* one 80svh scroll band per flavour + a hold on the last one */
+  height: calc(100svh + 80svh * 4.6);
   background: var(--flavour-bg);
 }
 
@@ -16,7 +17,9 @@
 .worlds__stage {
   position: sticky;
   top: 0;
+  /* dvh: when a phone's toolbar collapses the stage still fills the screen */
   height: 100svh;
+  height: 100dvh;
   overflow: hidden;
   touch-action: pan-y;
   user-select: none;
@@ -73,12 +76,8 @@
   pointer-events: none;
 }
 
-.worlds__track-drift,
 .worlds__track {
   height: 100%;
-}
-
-.worlds__track {
   display: flex;
   width: 400vw;
 }
@@ -149,25 +148,15 @@
 
 .wf-float {
   position: absolute;
+  top: var(--d-top);
+  left: var(--d-left);
+  right: var(--d-right);
+  bottom: var(--d-bottom);
+  width: var(--d-w);
 }
 
-/* Far sits in the dark upper-left of every photo, never on the bright sky. */
-.wf-float--far {
-  top: 6%;
-  left: 31%;
-  width: 8.5vw;
-}
-
-.wf-float--mid {
-  top: 9%;
-  left: 44%;
-  width: 11vw;
-}
-
-.wf-float--near {
-  right: -6%;
-  bottom: -14%;
-  width: 26vw;
+.wf-float img {
+  rotate: var(--d-rot);
 }
 
 /* Controls */
@@ -295,23 +284,16 @@
     font-size: 14px;
   }
 
-  .wf-float--far {
-    top: 4%;
-    left: 4%;
-    width: 17vw;
+  .wf-float {
+    top: var(--m-top);
+    left: var(--m-left);
+    right: var(--m-right);
+    bottom: var(--m-bottom);
+    width: var(--m-w);
   }
 
-  .wf-float--mid {
-    top: 33%;
-    left: -7%;
-    width: 26vw;
-  }
-
-  .wf-float--near {
-    top: 42%;
-    right: -15%;
-    bottom: auto;
-    width: 42vw;
+  .wf-float img {
+    rotate: var(--m-rot);
   }
 
   .worlds__controls {

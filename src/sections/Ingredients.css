@@ -1,0 +1,204 @@
+.ing {
+  position: relative;
+  background: var(--flavour-bg);
+  overflow: hidden;
+}
+
+/* Intro: one idea, big and left-heavy */
+.ing__intro {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding: var(--gutter);
+  padding-left: calc(var(--gutter) + 4vw);
+}
+
+.ing__label {
+  margin: 0 0 32px;
+  color: color-mix(in srgb, var(--flavour-accent) 80%, var(--paper));
+}
+
+.ing__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: min(11vw, 19svh);
+  font-variation-settings: 'opsz' 96;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.ing__title .mask:nth-child(2) {
+  font-style: italic;
+  padding-left: 1.1em;
+}
+
+.ing__title .mask,
+.ing__name .mask {
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+  padding-right: 0.15em;
+}
+
+.ing__lede {
+  margin: 48px 0 0 auto;
+  width: min(100%, 30ch);
+  margin-right: 8vw;
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.6;
+  color: var(--paper-dim);
+}
+
+/* One botanical per screen, alternating sides */
+.ing__row {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 4vw;
+  padding: 0 var(--gutter);
+}
+
+.ing__row--flip .ing__art-wrap {
+  order: 2;
+}
+
+.ing__art-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+}
+
+.ing__halo {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--flavour-glow), transparent);
+}
+
+.ing__art {
+  position: relative;
+  width: 78%;
+  will-change: transform;
+}
+
+.ing__index {
+  margin: 0 0 24px;
+  color: var(--paper-dim);
+}
+
+.ing__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: min(9vw, 16svh);
+  font-variation-settings: 'opsz' 96;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.ing__line {
+  margin: 28px 0 0;
+  font-size: clamp(16px, 1.35vw, 21px);
+  line-height: 1.55;
+  color: var(--paper);
+}
+
+.ing__in {
+  margin: 36px 0 0;
+  color: color-mix(in srgb, var(--flavour-accent) 80%, var(--paper));
+}
+
+/* Numbers */
+.ing__stats {
+  margin: 0;
+  min-height: 80svh;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-content: center;
+  gap: 2vw;
+  padding: 12svh var(--gutter);
+  border-top: 1px solid var(--paper-faint);
+}
+
+.ing__stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 18px;
+}
+
+.ing__stat-label {
+  color: var(--paper-dim);
+}
+
+.ing__num {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.12em;
+  font-family: var(--font-display);
+  font-size: min(9vw, 17svh);
+  font-variation-settings: 'opsz' 96;
+  line-height: 0.9;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ing__num-unit {
+  font-style: italic;
+  font-size: 0.34em;
+  color: color-mix(in srgb, var(--flavour-accent) 80%, var(--paper));
+}
+
+@media (max-width: 767px) {
+  .ing__intro {
+    padding-left: var(--gutter);
+  }
+
+  .ing__title {
+    font-size: 15vw;
+  }
+
+  .ing__title .mask:nth-child(2) {
+    padding-left: 0.6em;
+  }
+
+  .ing__lede {
+    margin-right: 0;
+  }
+
+  .ing__row,
+  .ing__row--flip {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 8px;
+    padding: 8svh var(--gutter);
+  }
+
+  .ing__row--flip .ing__art-wrap {
+    order: 0;
+  }
+
+  .ing__art-wrap {
+    width: 86%;
+    justify-self: center;
+  }
+
+  .ing__row--flip .ing__art-wrap {
+    justify-self: end;
+  }
+
+  .ing__name {
+    font-size: 16vw;
+  }
+
+  .ing__stats {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 56px;
+  }
+
+  .ing__num {
+    font-size: 17vw;
+  }
+}
