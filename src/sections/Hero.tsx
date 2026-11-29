@@ -253,7 +253,6 @@ export function Hero() {
         <div className="hero__ui">
           <div className="hero__top hero__ui-fade">
             <p className="label hero__meta">Nº 01 · {flavour.name}</p>
-            <p className="label hero__meta">Four flavours</p>
           </div>
           <div className="hero__bottom hero__ui-fade">
             <p className="hero__tagline">

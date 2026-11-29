@@ -5,12 +5,16 @@ import { Ingredients } from './sections/Ingredients'
 import { Pour } from './sections/Pour'
 import { Shop } from './sections/Shop'
 import { Footer } from './sections/Footer'
+import { CartProvider } from './shop/CartContext'
+import { CartButton } from './shop/CartButton'
+import { CartDrawer } from './shop/CartDrawer'
 
 export function App() {
   useSmoothScroll()
 
   return (
-    <>
+    <CartProvider>
+      <CartButton />
       <main>
         <Hero />
         <FlavourWorlds />
@@ -19,6 +23,7 @@ export function App() {
         <Shop />
       </main>
       <Footer />
-    </>
+      <CartDrawer />
+    </CartProvider>
   )
 }

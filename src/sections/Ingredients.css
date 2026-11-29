@@ -6,10 +6,10 @@
 
 /* Intro: one idea, big and left-heavy */
 .ing__intro {
-  min-height: 100svh;
+  min-height: 72svh;
   display: grid;
   align-content: center;
-  padding: var(--gutter);
+  padding: 14svh var(--gutter) var(--gutter);
   padding-left: calc(var(--gutter) + 4vw);
 }
 
@@ -49,14 +49,19 @@
   color: var(--paper-dim);
 }
 
-/* One botanical per screen, alternating sides */
+/* One botanical per screen-ish, alternating sides, each overlapping the next */
 .ing__row {
-  min-height: 100svh;
+  position: relative;
+  min-height: 58svh;
   display: grid;
   grid-template-columns: 1.15fr 1fr;
   align-items: center;
   gap: 4vw;
   padding: 0 var(--gutter);
+}
+
+.ing__row + .ing__row {
+  margin-top: -12svh;
 }
 
 .ing__row--flip .ing__art-wrap {
@@ -68,6 +73,8 @@
   display: grid;
   place-items: center;
   aspect-ratio: 1;
+  width: min(100%, 60svh);
+  justify-self: center;
 }
 
 .ing__halo {
@@ -111,22 +118,33 @@
   color: color-mix(in srgb, var(--flavour-accent) 80%, var(--paper));
 }
 
-/* Numbers */
+/* Numbers: heavier numerals on thin rules, lit from behind by the flavour */
 .ing__stats {
+  position: relative;
   margin: 0;
-  min-height: 80svh;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   align-content: center;
-  gap: 2vw;
-  padding: 12svh var(--gutter);
-  border-top: 1px solid var(--paper-faint);
+  gap: 2.5vw;
+  padding: 16svh var(--gutter) 18svh;
+  isolation: isolate;
+}
+
+.ing__stats::before {
+  content: '';
+  position: absolute;
+  inset: 8% -10%;
+  z-index: -1;
+  background: radial-gradient(50% 55% at 50% 55%, var(--flavour-glow), transparent);
+  opacity: 0.9;
 }
 
 .ing__stat {
   display: flex;
   flex-direction: column-reverse;
   gap: 18px;
+  padding-top: 28px;
+  border-top: 1px solid color-mix(in srgb, var(--flavour-accent) 55%, transparent);
 }
 
 .ing__stat-label {
@@ -139,6 +157,7 @@
   align-items: baseline;
   gap: 0.12em;
   font-family: var(--font-display);
+  font-weight: 650;
   font-size: min(9vw, 17svh);
   font-variation-settings: 'opsz' 96;
   line-height: 0.9;
@@ -147,6 +166,7 @@
 
 .ing__num-unit {
   font-style: italic;
+  font-weight: 400;
   font-size: 0.34em;
   color: color-mix(in srgb, var(--flavour-accent) 80%, var(--paper));
 }
@@ -157,7 +177,12 @@
   }
 
   .ing__title {
-    font-size: 15vw;
+    /* 'Four botanicals.' measures 6.83em (+ mask overhang): one line each */
+    font-size: calc((100vw - 2 * var(--gutter)) / 7.3);
+  }
+
+  .ing__title .rv-line {
+    white-space: nowrap;
   }
 
   .ing__title .mask:nth-child(2) {
@@ -170,10 +195,15 @@
 
   .ing__row,
   .ing__row--flip {
+    min-height: 0;
     grid-template-columns: 1fr;
     align-content: center;
     gap: 8px;
-    padding: 8svh var(--gutter);
+    padding: 0 var(--gutter) 10svh;
+  }
+
+  .ing__row + .ing__row {
+    margin-top: -6svh;
   }
 
   .ing__row--flip .ing__art-wrap {
@@ -181,8 +211,8 @@
   }
 
   .ing__art-wrap {
-    width: 86%;
-    justify-self: center;
+    width: min(78%, 44svh);
+    justify-self: start;
   }
 
   .ing__row--flip .ing__art-wrap {
@@ -195,7 +225,8 @@
 
   .ing__stats {
     grid-template-columns: 1fr 1fr;
-    row-gap: 56px;
+    gap: 44px 20px;
+    padding: 12svh var(--gutter);
   }
 
   .ing__num {
